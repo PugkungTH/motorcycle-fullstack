@@ -1,0 +1,86 @@
+/*
+  components.css
+  - Component-level classes built with Tailwind's `@apply`.
+  - IMPORTANT: This file is imported inside `@layer components {}` from
+    `globals.css`. Do NOT include `@tailwind` or `@import` here.
+*/
+
+/* Layout helper */
+.container { @apply max-w-6xl mx-auto px-4; }
+
+/* Navigation */
+header { @apply sticky top-0 z-50; }
+.nav-brand { @apply text-lg font-bold; }
+.nav-link { @apply text-sm; color: var(--muted); }
+.search-panel { @apply w-80 p-4 rounded-2xl; }
+
+/* Headings */
+.heading { @apply text-3xl font-bold; }
+
+/* Card */
+.card {
+  /* Surface with clear separation from page bg */
+  @apply rounded-xl p-4;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+.card:hover { @apply -translate-y-1 shadow-2xl; }
+.card-image { @apply h-40 flex items-center justify-center overflow-hidden rounded-md; background-color: rgba(255,255,255,0.02); }
+.card-title { @apply mt-4 text-lg font-semibold; color: var(--text); }
+.card-meta { @apply text-sm; color: var(--muted); }
+
+/* Badge / button */
+.badge { @apply px-3 py-1 rounded-full text-sm; background-color: rgba(0,200,90,0.12); color: var(--accent); }
+.btn-primary {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold shadow-md;
+  background-color: var(--accent);
+  color: var(--btn-text);
+}
+.btn-primary:hover { background-color: var(--accent-600); }
+.btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 6px var(--ring); }
+.price { @apply font-bold; color: var(--accent); }
+
+/* Inputs */
+.input {
+  @apply w-full md:w-72 px-4 py-2 rounded-lg;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.input::placeholder { color: var(--placeholder); opacity: 1; }
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+  border-color: var(--accent-600);
+}
+.select {
+  @apply px-3 py-2 rounded-lg;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem; /* space for chevron */
+  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%);
+  background-position: calc(100% - 0.8rem) calc(1em + 2px), calc(100% - 0.95rem) calc(1em + 2px);
+  background-size: 0.45rem 0.45rem, 0.45rem 0.45rem;
+  background-repeat: no-repeat;
+}
+.select:hover { background-color: #131a24; }
+.select:focus { outline: none; box-shadow: 0 0 0 4px var(--ring); border-color: var(--accent-600); }
+.select option { background: var(--surface); color: var(--text); }
+.select option:checked { background: rgba(0,200,90,0.08); color: var(--text); }
+
+/* Skeleton loader */
+.skeleton { @apply animate-pulse rounded; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03), rgba(255,255,255,0.02)); }
+
+/* Details & gallery */
+.detail-grid { @apply grid grid-cols-1 md:grid-cols-2 gap-8; }
+.detail-image { @apply w-full h-72 object-contain rounded-lg; background-color: rgba(255,255,255,0.02); }
+.gallery-thumb { @apply h-20 rounded-lg flex items-center justify-center text-sm; background-color: rgba(255,255,255,0.02); color: var(--muted); }
+
+/* Utilities */
+.grid-cards { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6; }
+.subtle { @apply text-sm; color: var(--muted); }
+
